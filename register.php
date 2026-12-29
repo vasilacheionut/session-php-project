@@ -47,34 +47,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <div class="form-container">
 
-<h1>Înregistrare</h1>
+<div class="mb-6">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">Începe acum</p>
+    <h1>Creează un cont</h1>
+    <p class="text-sm leading-6 text-slate-500">Completează datele de mai jos pentru a-ți crea contul.</p>
+</div>
 
 <?php if (!empty($errors)): ?>
-    <div style="color: red;">
+    <div class="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700" role="alert">
         <?php foreach ($errors as $e) echo "<p>$e</p>"; ?>
     </div>
 <?php endif; ?>
 
-<form method="POST">
-    <label>Email:<br>
-        <input type="email" name="email" required>
-    </label><br><br>
+<form method="POST" class="space-y-5">
+    <label class="block">Email
+        <input type="email" name="email" autocomplete="email" placeholder="nume@exemplu.ro" required>
+    </label>
 
-    <label>Parolă:<br>
-        <input type="password" name="password" required>
-    </label><br><br>
+    <label class="block">Parolă
+        <input type="password" name="password" autocomplete="new-password" placeholder="Cel puțin 3 caractere" required>
+    </label>
 
-    <label>Rol:<br>
+    <label class="block">Rol
         <select name="role">
             <option value="user">Utilizator</option>
             <option value="admin">Administrator</option>
         </select>
-    </label><br><br>
+    </label>
 
-    <button type="submit">Înregistrează-te</button>
+    <button type="submit" class="w-full">Înregistrează-te</button>
 </form>
 
-<p class="account">Ai deja cont? <a href="login.php">Autentificare</a></p>
+<p class="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-500">Ai deja cont? <a class="font-semibold" href="login.php">Autentificare</a></p>
 
 </div>
 

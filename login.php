@@ -36,31 +36,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php include 'public_header.php'; ?>
 
 <div class="form-container">
-<h1>Login</h1>
+<div class="mb-6">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">Bine ai revenit</p>
+    <h1>Autentificare</h1>
+    <p class="text-sm leading-6 text-slate-500">Introdu datele contului pentru a continua.</p>
+</div>
 
 <?php if (!empty($errors)): ?>
-    <div style="color: red;">
+    <div class="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700" role="alert">
         <?php foreach ($errors as $e) echo "<p>$e</p>"; ?>
     </div>
 <?php endif; ?>
 
-<form method="POST">
-    <label>Email:<br>
-        <input type="email" name="email" required>
-    </label><br><br>
+<form method="POST" class="space-y-5">
+    <label class="block">Email
+        <input type="email" name="email" autocomplete="email" placeholder="nume@exemplu.ro" required>
+    </label>
 
-    <label>Parolă:<br>
-        <input type="password" name="password" required>
-    </label><br><br>
+    <label class="block">Parolă
+        <input type="password" name="password" autocomplete="current-password" placeholder="Parola contului tău" required>
+    </label>
 
-    <label>
-        <input type="checkbox" name="remember"> Ține-mă minte
-    </label><br><br>
+    <label class="flex items-center gap-2 font-medium text-slate-600">
+        <input type="checkbox" name="remember" class="h-4 w-4"> Ține-mă minte
+    </label>
 
-    <button type="submit">Autentificare</button>
+    <button type="submit" class="w-full">Autentificare</button>
 </form>
 
-<p class="account">Nu ai cont? <a href="register.php">Înregistrează-te</a></p>
+<p class="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-500">Nu ai cont? <a class="font-semibold" href="register.php">Înregistrează-te</a></p>
 
 </div>
 

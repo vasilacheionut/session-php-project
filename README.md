@@ -19,6 +19,7 @@ O aplicație PHP de exemplu pentru înțelegerea autentificării și gestionări
 - PHP 8.0 sau o versiune mai recentă
 - Extensia PHP pentru sesiuni activată
 - Un server web local care rulează PHP
+- Conexiune la internet pentru încărcarea Tailwind CSS prin CDN
 
 ## Instalare și rulare
 
@@ -36,6 +37,8 @@ O aplicație PHP de exemplu pentru înțelegerea autentificării și gestionări
    ```
 
 3. Deschide [http://localhost:8000/register.php](http://localhost:8000/register.php) în browser.
+
+Interfața folosește Tailwind CSS prin CDN și nu necesită instalarea de pachete Node.js.
 
 Datele sesiunii sunt păstrate în timpul sesiunii browserului/serverului și se pierd la expirarea sau ștergerea sesiunii PHP, la logout sau la închiderea modului în care este gestionată sesiunea.
 

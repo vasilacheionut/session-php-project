@@ -58,19 +58,25 @@ if (isset($_POST['clear_logs']) && $isAdmin) {
 }
 ?>
 
-<h2>Jurnal activitate - <?= $isAdmin ? 'Toți utilizatorii' : 'Activitatea ta' ?></h2>
+<section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">Monitorizare</p>
+    <h1 class="text-3xl font-semibold tracking-tight text-slate-900">Jurnal de activitate</h1>
+    <p class="mt-2 text-sm text-slate-500"><?= $isAdmin ? 'Istoricul evenimentelor pentru toți utilizatorii.' : 'Istoricul activității contului tău.' ?></p>
 
-<form method="post" style="margin-bottom: 15px; display: inline;">
-    <button type="submit" name="export">📥 Exportă loguri</button>
-</form>
+<div class="my-6 flex flex-wrap gap-3">
+    <form method="post">
+        <button type="submit" name="export">Exportă jurnalul</button>
+    </form>
 
 <?php if ($isAdmin): ?>
-    <form method="post" style="margin-bottom: 15px; display: inline;" onsubmit="return confirm('Sigur vrei să ștergi toate logurile?');">
-        <button type="submit" name="clear_logs">🗑️ Șterge toate logurile</button>
+    <form method="post" onsubmit="return confirm('Sigur vrei să ștergi toate logurile?');">
+        <button class="!bg-rose-600 hover:!bg-rose-700" type="submit" name="clear_logs">Șterge toate logurile</button>
     </form>
 <?php endif; ?>
+</div>
 
-<table border="1" cellpadding="5">
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+<table>
     <tr>
         <th>Email</th>
         <th>Acțiune</th>
@@ -87,8 +93,9 @@ if (isset($_POST['clear_logs']) && $isAdmin) {
         <?php endif; ?>
     <?php endforeach; ?>
 </table>
+</div>
 
-<br>
-<a href="dashboard.php">Înapoi la dashboard</a>
+<a class="mt-5 inline-flex text-sm font-semibold" href="dashboard.php">← Înapoi la dashboard</a>
+</section>
 
 <?php include 'footer.php'; ?>
