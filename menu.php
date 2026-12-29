@@ -1,11 +1,9 @@
 <?php
-
 if (!isset($_SESSION['auth'])) {
     header('Location: login.php');
     exit;
 }
 
-// Obține utilizatorul curent
 $currentEmail = $_SESSION['auth'];
 $currentUser = null;
 
@@ -23,35 +21,18 @@ if (!$currentUser) {
 
 $role = $currentUser['role'];
 ?>
-
-<h2>Bine ai venit, <?= htmlspecialchars($currentEmail) ?>!</h2>
-<p>Rol: <strong><?= $role === 'admin' ? 'Administrator' : 'Utilizator' ?></strong></p>
-
-<ul style="list-style: none; padding: 0;">
-    <li><a href="index.php">🏠 Acasă</a></li>
-    <li><a href="login.php">🔐 Autentificare</a></li>
-    <li><a href="register.php">🧾 Înregistrare</a></li>
-</ul>
-<hr>
-<ul style="list-style: none; padding: 0;">
-    <?php if (isset($_SESSION['auth'])): ?>
-        <li><a href="dashboard.php">🏠 Dashboard</a></li>
-        <li><a href="logs.php">📜 Loguri</a></li>
-        <li><a href="activity_log.php">📊 Vezi activitatea</a></li>
-        <li><a href="change_password.php">🔁 Schimbare parolă</a></li>
-        <li><a href="profile.php">👤 Profil</a></li>
-        <?php
-        // Verificăm dacă utilizatorul e admin
-        foreach ($_SESSION['users'] as $u) {
-            if ($u['email'] === $_SESSION['auth'] && $u['role'] === 'admin') {
-                echo '<li><a href="admin_panel.php">⚙️ Panou Admin</a></li>';
-                break;
-            }
-        }
-        ?>
-        <li><a href="logout.php">🚪 Deconectare</a></li>
-    <?php else: ?>
-        <li><a href="login.php">🔐 Autentificare</a></li>
-        <li><a href="register.php">🧾 Înregistrare</a></li>
+<nav class="flex flex-wrap items-center gap-1" aria-label="Navigare principală">
+    <a href="dashboard.php">Dashboard</a>
+    <a href="logs.php">Jurnal</a>
+    <a href="activity_log.php">Activitate</a>
+    <a href="profile.php">Profil</a>
+    <a href="change_password.php">Parolă</a>
+    <?php if ($role === 'admin'): ?>
+        <a href="admin_panel.php">Administrare</a>
     <?php endif; ?>
-</ul>
+    <span class="ml-1 hidden border-l border-slate-700 pl-3 text-xs text-slate-400 xl:inline">
+        <?= htmlspecialchars($currentEmail) ?>
+        <span class="ml-1 rounded-full bg-slate-800 px-2 py-1 text-teal-300"><?= $role === 'admin' ? 'Admin' : 'Utilizator' ?></span>
+    </span>
+    <a href="logout.php" class="!text-rose-300 hover:!bg-rose-950 hover:!text-rose-200">Ieșire</a>
+</nav>

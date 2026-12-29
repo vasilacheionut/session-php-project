@@ -20,35 +20,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-    <h1>👤 Profilul meu</h1>
+    <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">Contul tău</p>
+    <h1 class="text-3xl font-semibold tracking-tight text-slate-900">Profilul meu</h1>
 
     <?php if (isset($success)): ?>
-        <p style="color: green;"><?= $success ?></p>
+        <p class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"><?= htmlspecialchars($success) ?></p>
     <?php endif; ?>
 
-    <p><strong>Email:</strong> <?= htmlspecialchars($currentUser['email']) ?></p>
-    <p><strong>Nume:</strong> <?= htmlspecialchars($currentUser['name'] ?? 'Nesetat') ?></p>
-    <p><strong>Rol:</strong> <?= htmlspecialchars($currentUser['role']) ?></p>
-    <p><strong>Avatar:</strong><br>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <p class="rounded-xl bg-slate-50 p-4 text-sm"><strong class="mb-1 block text-slate-500">Email</strong><?= htmlspecialchars($currentUser['email']) ?></p>
+        <p class="rounded-xl bg-slate-50 p-4 text-sm"><strong class="mb-1 block text-slate-500">Nume</strong><?= htmlspecialchars($currentUser['name'] ?? 'Nesetat') ?></p>
+        <p class="rounded-xl bg-slate-50 p-4 text-sm"><strong class="mb-1 block text-slate-500">Rol</strong><?= htmlspecialchars($currentUser['role']) ?></p>
+        <div class="rounded-xl bg-slate-50 p-4 text-sm"><strong class="mb-3 block text-slate-500">Avatar</strong>
         <?php if (!empty($currentUser['avatar'])): ?>
-            <img src="<?= htmlspecialchars($currentUser['avatar']) ?>" alt="Avatar" width="100">
+            <img class="h-20 w-20 rounded-full object-cover" src="<?= htmlspecialchars($currentUser['avatar']) ?>" alt="Avatar">
         <?php else: ?>
-            (Fără avatar)
+            <span class="text-slate-500">(Fără avatar)</span>
         <?php endif; ?>
-    </p>
+        </div>
+    </div>
 
-    <h3>✏️ Editează profilul</h3>
-    <form method="POST">
-        <label>
-            Nume:<br>
-            <input type="text" name="name" value="<?= htmlspecialchars($currentUser['name'] ?? '') ?>">
-        </label><br><br>
-        <label>
-            Link Avatar (URL):<br>
-            <input type="text" name="avatar" value="<?= htmlspecialchars($currentUser['avatar'] ?? '') ?>">
-        </label><br><br>
-        <button type="submit">💾 Salvează</button>
-    </form>
+    <div class="mt-8 border-t border-slate-100 pt-7">
+        <h2 class="text-lg font-semibold text-slate-900">Editează profilul</h2>
+        <form method="POST" class="mt-5 grid max-w-xl gap-5">
+            <label class="block">Nume
+                <input type="text" name="name" value="<?= htmlspecialchars($currentUser['name'] ?? '') ?>" placeholder="Numele tău">
+            </label>
+            <label class="block">Link Avatar (URL)
+                <input type="text" name="avatar" value="<?= htmlspecialchars($currentUser['avatar'] ?? '') ?>" placeholder="https://exemplu.ro/avatar.jpg">
+            </label>
+            <div><button type="submit">Salvează modificările</button></div>
+        </form>
+    </div>
+    </section>
 
 
 <?php include 'footer.php'; ?>

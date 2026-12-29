@@ -17,9 +17,13 @@ if (!$current_user || $current_user['role'] !== 'admin') {
 }
 ?>
 
-<h1>Panou Administrator - Gestionare Utilizatori</h1>
+<section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+<p class="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">Administrare</p>
+<h1 class="text-3xl font-semibold tracking-tight text-slate-900">Gestionare utilizatori</h1>
+<p class="mt-2 text-sm text-slate-500">Gestionează rolurile conturilor înregistrate.</p>
 
-<table border="1" cellpadding="10" cellspacing="0">
+<div class="mt-6 overflow-x-auto rounded-xl border border-slate-200">
+<table>
     <tr>
         <th>Email</th>
         <th>Rol</th>
@@ -34,8 +38,8 @@ if (!$current_user || $current_user['role'] !== 'admin') {
                 <?php if ($user['email'] !== $_SESSION['auth']): ?>
                     <form method="post" action="update_role.php" style="display:inline;">
                         <input type="hidden" name="user_index" value="<?= $index ?>">
-                        <button type="submit" name="action" value="promote">Promovează</button>
-                        <button type="submit" name="action" value="demote">Retrogradează</button>
+                        <button class="mr-2" type="submit" name="action" value="promote">Promovează</button>
+                        <button class="!bg-slate-600 hover:!bg-slate-700" type="submit" name="action" value="demote">Retrogradează</button>
                     </form>
                 <?php else: ?>
                     <em>(Tu)</em>
@@ -44,5 +48,7 @@ if (!$current_user || $current_user['role'] !== 'admin') {
         </tr>
     <?php endforeach; ?>
 </table>
+</div>
+</section>
 
 <?php include 'footer.php'; ?>
